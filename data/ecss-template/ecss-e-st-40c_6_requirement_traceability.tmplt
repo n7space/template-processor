@@ -45,7 +45,7 @@ for func in deployed_funcs:
 
 req_ids = sorted(req_map.keys()) # This can be sourced from an external (e.g., JSON) file, if needed
 
-req_rest = sorted([r.id for r in requirements])
+req_rest = sorted([r.id for r in requirements if r.id.lower() not in req_ids])
 
 %>
 
