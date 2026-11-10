@@ -13,6 +13,7 @@ from templateprocessor.templateinstantiator import TemplateInstantiator
 from templateprocessor.ivreader import IVReader
 from templateprocessor.soreader import SOReader
 from templateprocessor.dvreader import DVReader
+from templateprocessor.requirementreader import RequirementReader
 from templateprocessor.so import SystemObjectType
 from templateprocessor.postprocessor import (
     PostprocessorType,
@@ -98,6 +99,13 @@ def parse_arguments() -> argparse.Namespace:
         choices=["none", "md2docx", "md2html"],
         help="Output postprocessing",
         default="none",
+    )
+
+    parser.add_argument(
+        "-r",
+        "--requirements",
+        help="Excel file with requirements",
+        metavar="FILE",
     )
 
     return parser.parse_args()
@@ -215,6 +223,10 @@ def main():
     logging.info(f"Reading provided System Objects")
     sots = read_sots(args.system_objects) if args.system_objects else {}
 
+    requirements = (
+        RequirementReader().read(args.requirements) if args.requirements else []
+    )
+
     logging.info(f"Parsing values from {args.value}")
     values = get_values_dictionary(args.value)
 
@@ -224,6 +236,7 @@ def main():
         dv,
         sots,
         values,
+        requirements,
         args.output,
         interface_view_path=args.iv or "",
         deployment_view_path=args.dv or "",

@@ -7,7 +7,8 @@ This module is responsible for instantiating Mako templates using the provided d
 from templateprocessor.iv import InterfaceView
 from templateprocessor.dv import DeploymentView
 from templateprocessor.so import SystemObjectType
-from typing import Dict
+from templateprocessor.requirementreader import Requirement
+from typing import Dict, List
 from mako.template import Template
 
 
@@ -20,6 +21,7 @@ class TemplateInstantiator:
     values: Dict[str, str]
     interface_view: InterfaceView
     deployment_view: DeploymentView
+    requirements: List[Requirement]
     output_directory: str
     interface_view_path: str
     deployment_view_path: str
@@ -30,6 +32,7 @@ class TemplateInstantiator:
         deployment_view: DeploymentView,
         system_object_types: Dict[str, SystemObjectType],
         values: Dict[str, str],
+        requirements: List[Requirement],
         output_directory: str = "",
         interface_view_path: str = "",
         deployment_view_path: str = "",
@@ -38,6 +41,7 @@ class TemplateInstantiator:
         self.interface_view = interface_view
         self.deployment_view = deployment_view
         self.values = values
+        self.requirements = requirements
         self.output_directory = output_directory
         self.interface_view_path = interface_view_path
         self.deployment_view_path = deployment_view_path
@@ -50,6 +54,7 @@ class TemplateInstantiator:
             "interface_view": self.interface_view,
             "deployment_view": self.deployment_view,
             "values": self.values,
+            "requirements": self.requirements,
             "output_directory": self.output_directory,
             "interface_view_path": self.interface_view_path,
             "deployment_view_path": self.deployment_view_path,

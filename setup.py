@@ -4,8 +4,8 @@
 """
 Setup script for Template Processor
 
-Template Processor (TP), created as a part of "Model-Based Execution Platform 
-for Space Applications" project (contract 4000146882/24/NL/KK) financed by 
+Template Processor (TP), created as a part of "Model-Based Execution Platform
+for Space Applications" project (contract 4000146882/24/NL/KK) financed by
 the European Space Agency.
 """
 
@@ -33,7 +33,9 @@ setup(
         "mako==1.3.10",
         "python-docx==1.2.0",
         "beautifulsoup4==4.12.3",
-        "markdown2==2.5.4"
+        "markdown2==2.5.4",
+        "openpyxl==3.1.5",
+        "et_xmlfile==2.0.0",
     ],
     extras_require={
         'dev': [

@@ -29,7 +29,7 @@ for node in deployment_view.nodes:
 
 if target_partition is None:
     raise Exception("TARGET partition not found, please check your Deployment View and TARGET definition ({})".format(target_partition_name))
-        
+
 deployed_func_names = [f.name for f in target_partition.functions]
 for fun in funcs:
     if fun.name in deployed_func_names:
@@ -45,6 +45,8 @@ for func in deployed_funcs:
 
 req_ids = sorted(req_map.keys()) # This can be sourced from an external (e.g., JSON) file, if needed
 
+req_rest = sorted([r.id for r in requirements])
+
 %>
 
 ${"#"} Forward traceability matrix
@@ -52,7 +54,7 @@ ${"#"} Forward traceability matrix
 | Requirement ID | Components |
 | - | - |
 % for id in req_ids:
-<% 
+<%
 if not id:
     continue
 %> \
@@ -65,4 +67,12 @@ ${"#"} Backward traceability matrix
 | - | - |
 % for func in deployed_funcs:
 | ${func.name} | ${",".join(func.requirement_ids)} |
+% endfor
+
+${"#"} Requirements without components
+
+| Requirement |
+| - |
+% for req in req_rest:
+| ${req} |
 % endfor
